@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1回 AI勉強会 — AI × 経営</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.min.css">
+<style>
+:root {
+  --navy: #0a0e27;
+  --blue: #00d4ff;
+  --gold: #ffd700;
+  --white: #e8eaf6;
+  --gray: #8892b0;
+  --dark-surface: #111633;
+}
+.reveal-viewport {
+  background: var(--navy);
+  background: radial-gradient(ellipse at 20% 50%, #0f1538 0%, var(--navy) 70%);
+}
+.reveal {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 400;
+  color: var(--white);
+}
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 900;
+  color: var(--white);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-shadow: 0 0 40px rgba(0,212,255,0.3);
+}
+.reveal h1 { font-size: 2.2em; }
+.reveal h2 { font-size: 1.6em; }
+.reveal h3 { font-size: 1.2em; }
+.reveal p { line-height: 1.7; font-weight: 300; }
+.reveal section { text-align: center; }
+
+/* Accent Colors */
+.blue { color: var(--blue); }
+.gold { color: var(--gold); }
+.gray { color: var(--gray); }
+
+/* Emoji styling */
+.emoji {
+  font-size: 3em;
+  display: block;
+  margin-bottom: 0.3em;
+  filter: drop-shadow(0 0 20px rgba(0,212,255,0.4));
+}
+.emoji-large { font-size: 5em; }
+.emoji-inline { font-size: 1.2em; display: inline; filter: none; }
+
+/* Glow text */
+.glow {
+  text-shadow: 0 0 20px rgba(0,212,255,0.6), 0 0 60px rgba(0,212,255,0.3);
+}
+.glow-gold {
+  text-shadow: 0 0 20px rgba(255,215,0,0.6), 0 0 60px rgba(255,215,0,0.3);
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 0.55em;
+  font-weight: 300;
+  color: var(--gray);
+  margin-top: 0.5em;
+}
+
+/* Cards / Boxes */
+.card {
+  background: linear-gradient(135deg, rgba(17,22,51,0.9), rgba(10,14,39,0.95));
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 16px;
+  padding: 1.2em 1.5em;
+  margin: 0.5em auto;
+  max-width: 85%;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(0,212,255,0.1);
+}
+.card-gold {
+  border-color: rgba(255,215,0,0.3);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,215,0,0.1);
+}
+
+/* Level map */
+.level-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.3em auto;
+  max-width: 90%;
+  font-size: 0.65em;
+}
+.level-bar .lv {
+  font-weight: 700;
+  min-width: 2.5em;
+  text-align: right;
+  color: var(--blue);
+}
+.level-bar .bar {
+  flex: 1;
+  height: 28px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 1em;
+  font-weight: 500;
+  font-size: 0.9em;
+  color: var(--navy);
+}
+
+/* Comparison table */
+.compare-table {
+  width: 90%;
+  margin: 0.5em auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.6em;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.compare-table th {
+  background: rgba(0,212,255,0.15);
+  padding: 0.7em 1em;
+  font-weight: 700;
+  color: var(--blue);
+  border-bottom: 2px solid rgba(0,212,255,0.3);
+}
+.compare-table td {
+  padding: 0.6em 1em;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background: rgba(17,22,51,0.6);
+}
+.compare-table tr:last-child td { border-bottom: none; }
+
+/* Grid layout */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8em;
+  max-width: 90%;
+  margin: 0 auto;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8em;
+  max-width: 95%;
+  margin: 0 auto;
+}
+
+/* Checklist */
+.checklist {
+  text-align: left;
+  max-width: 80%;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+  font-size: 0.7em;
+}
+.checklist li {
+  padding: 0.5em 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.checklist li::before {
+  content: '✅ ';
+  margin-right: 0.3em;
+}
+
+/* Flow */
+.flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  font-size: 0.75em;
+}
+.flow-item {
+  background: var(--dark-surface);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 12px;
+  padding: 0.8em 1.2em;
+}
+.flow-arrow { font-size: 1.5em; color: var(--gold); }
+
+/* Badge */
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--blue), #0088cc);
+  color: var(--navy);
+  font-weight: 700;
+  padding: 0.3em 1em;
+  border-radius: 50px;
+  font-size: 0.6em;
+  margin: 0.2em;
+}
+.badge-gold {
+  background: linear-gradient(135deg, var(--gold), #cc9900);
+}
+
+/* Step circles */
+.step-circle {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2em; font-weight: 900;
+  margin: 0 auto 0.4em;
+  border: 3px solid var(--blue);
+  color: var(--blue);
+  text-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+.step-circle-gold {
+  border-color: var(--gold);
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255,215,0,0.5);
+}
+
+/* Highlight number */
+.big-number {
+  font-size: 4em;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Divider */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  margin: 0.6em auto;
+  border-radius: 2px;
+}
+
+/* Slide transitions */
+.reveal .slides section .fragment.grow-in {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.reveal .slides section .fragment.grow-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* QR placeholder */
+.qr-placeholder {
+  width: 200px; height: 200px;
+  background: white;
+  border-radius: 16px;
+  margin: 0.5em auto;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.6em;
+}
+
+/* Pulse animation */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+  50% { box-shadow: 0 0 40px rgba(0,212,255,0.6), 0 0 80px rgba(0,212,255,0.2); }
+}
+.pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Progress bar override */
+.reveal .progress { color: var(--blue); height: 4px; }
+.reveal .controls { color: var(--blue); }
+
+/* Section divider background */
+.section-divider {
+  background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(255,215,0,0.05)) !important;
+}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ======================== SLIDE 1 ======================== -->
+<section data-background="radial-gradient(ellipse at 30% 30%, #111a45 0%, #0a0e27 70%)">
+  <p class="emoji emoji-large">🤖</p>
+  <h1 style="font-size:2.0em;">AI <span class="blue">×</span> 経営</h1>
+  <h2 style="font-size:1.3em; font-weight:300;" class="gold glow-gold">— 3日で業務が変わる時代 —</h2>
+  <div class="divider"></div>
+  <p class="gray" style="font-size:0.6em;">第1回 AIコミュニティ勉強会 / <span class="blue">2026.3.7</span></p>
+</section>
+
+<!-- ======================== SLIDE 2 ======================== -->
+<section>
+  <p class="emoji">👨‍💼</p>
+  <h2>kenken</h2>
+  <div class="divider"></div>
+  <p style="font-size:0.7em;">
+    <span class="badge">Wonderwall Inc. CEO</span>
+  </p>
+  <div class="card" style="text-align:left; font-size:0.65em;">
+    <p class="fragment">🚀 <span class="blue">17事業</span>を立ち上げた連続起業家</p>
+    <p class="fragment">🤖 AIを武器に <span class="gold">2人で20〜30人分</span>の仕事をこなす</p>
+    <p class="fragment">💡 「テクノロジー × 経営」で少人数チームの可能性を証明</p>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 3 ======================== -->
+<section>
+  <p class="emoji">📋</p>
+  <h2>今日の流れ</h2>
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-top:1em;">
+    <div class="card fragment">
+      <p style="font-size:2em;">🎤</p>
+      <h3 class="blue">前半</h3>
+      <p style="font-size:0.6em;">AIの"今"を見せます</p>
+      <p style="font-size:0.55em;" class="gray">by kenken</p>
+    </div>
+    <div class="card card-gold fragment">
+      <p style="font-size:2em;">🛠️</p>
+      <h3 class="gold">後半</h3>
+      <p style="font-size:0.6em;">どう始める？を解説</p>
+      <p style="font-size:0.55em;" class="gray">by アズマ</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 4 ======================== -->
+<section data-background="radial-gradient(ellipse at 50% 50%, #111a45 0%, #0a0e27 70%)">
+  <p class="emoji emoji-large">🙋</p>
+  <h2 style="font-size:1.8em;">ChatGPT、<br><span class="blue glow">使ってますか？</span></h2>
+  <p class="fragment gray" style="font-size:0.7em; margin-top:1em;">— 正直に手を挙げてください 🖐️ —</p>
+</section>
+
+<!-- ======================== SLIDE 5 ======================== -->
+<section>
+  <p class="emoji">📊</p>
+  <h2>経営者のAI利用の<span class="gold">現実</span></h2>
+  <div class="divider"></div>
+  <div class="card" style="margin-top:0.8em;">
+    <p class="big-number fragment"><span class="blue">90</span><span class="gold">%</span></p>
+    <p class="fragment" style="font-size:0.75em;">の経営者が <span class="gold">Lv1〜2</span> で止まっている</p>
+  </div>
+  <p class="fragment gray" style="font-size:0.6em; margin-top:0.8em;">
+    「ChatGPTで検索してみた」「要約させた」止まり
+  </p>
+</section>
+
+<!-- ======================== SLIDE 6 ======================== -->
+<section>
+  <p class="emoji">🗺️</p>
+  <h2>AIレベルマップ</h2>
+  <div style="margin-top:0.6em;">
+    <div class="level-bar fragment"><span class="lv">Lv1</span><div class="bar" style="width:10%;background:linear-gradient(90deg,#1a3a5c,#1a3a5c);">検索代わり</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv2</span><div class="bar" style="width:18%;background:linear-gradient(90deg,#1a4a6c,#1a5a7c);">要約・翻訳</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv3</span><div class="bar" style="width:26%;background:linear-gradient(90deg,#1a5a7c,#1a6a8c);">文章作成</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv4</span><div class="bar" style="width:34%;background:linear-gradient(90deg,#1a6a8c,#0a7a9c);">分析・提案</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv5</span><div class="bar" style="width:42%;background:linear-gradient(90deg,#0a7a9c,#009aac);">業務自動化</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv6</span><div class="bar" style="width:50%;background:linear-gradient(90deg,#009aac,#00aabc);">専用AI構築</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv7</span><div class="bar" style="width:58%;background:linear-gradient(90deg,#00aabc,#00bacc);">複数AI連携</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv8</span><div class="bar" style="width:68%;background:linear-gradient(90deg,#00bacc,#00cadc);">AIエージェント</div></div>
+    <div class="level-bar fragment"><span class="lv">Lv9</span><div class="bar" style="width:80%;background:linear-gradient(90deg,#00cadc,#00d4ff);">AI経営判断</div></div>
+    <div class="level-bar fragment"><span class="lv gold" style="color:var(--gold)">Lv10</span><div class="bar" style="width:100%;background:linear-gradient(90deg,#00d4ff,#ffd700);font-weight:700;">AI中心経営 🏆</div></div>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 7 ======================== -->
+<section>
+  <p class="emoji">⚡</p>
+  <h2>Lv1 と Lv10 の<span class="gold">差</span></h2>
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-top:0.8em;">
+    <div class="card fragment">
+      <p style="font-size:2.5em;">⏱️</p>
+      <p class="big-number blue glow" style="font-size:2.5em;">月40<span style="font-size:0.5em;">時間</span></p>
+      <p style="font-size:0.6em;" class="gray">の業務時間削減</p>
+    </div>
+    <div class="card card-gold fragment">
+      <p style="font-size:2.5em;">📅</p>
+      <p class="big-number gold glow-gold" style="font-size:2.5em;">年60<span style="font-size:0.5em;">営業日</span></p>
+      <p style="font-size:0.6em;" class="gray">= 約3ヶ月分の余裕</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.65em; margin-top:0.8em;">
+    同じ24時間で<span class="blue">圧倒的な差</span>が生まれる
+  </p>
+</section>
+
+<!-- ======================== SLIDE 8 ======================== -->
+<section data-background="radial-gradient(ellipse at 50% 50%, #1a1530 0%, #0a0e27 70%)">
+  <p class="emoji emoji-large">🧠</p>
+  <h2 style="font-size:1.6em;">
+    <span class="fragment">知ってるか、</span><br>
+    <span class="fragment"><span class="gold glow-gold">知らないか</span>で</span><br>
+    <span class="fragment">経営が<span class="blue glow">分かれる</span>時代</span>
+  </h2>
+</section>
+
+<!-- ======================== SLIDE 9 ======================== -->
+<section data-background="radial-gradient(ellipse at 50% 50%, #0d1230 0%, #0a0e27 70%)">
+  <p class="emoji emoji-large">👀</p>
+  <h2><span class="gold glow-gold">百聞は一見にしかず</span></h2>
+  <div class="divider"></div>
+  <p class="fragment" style="font-size:1.2em; margin-top:0.8em;">
+    🎬 <span class="blue glow">ライブデモ</span>、始めます
+  </p>
+</section>
+
+<!-- ======================== SLIDE 10 ======================== -->
+<section>
+  <p class="emoji">🧮</p>
+  <h2>デモ① <span class="blue">会計ソフト</span></h2>
+  <div class="divider"></div>
+  <div class="card" style="text-align:left; font-size:0.7em;">
+    <p class="fragment">📌 自社専用の会計ソフトをAIで構築</p>
+    <p class="fragment">📌 既存SaaSでは対応できない独自要件</p>
+    <p class="fragment">📌 開発から運用まで<span class="blue">社内完結</span></p>
+  </div>
+  <p class="fragment badge-gold" style="display:inline-block;background:linear-gradient(135deg,var(--gold),#cc9900);color:var(--navy);font-weight:700;padding:0.3em 1em;border-radius:50px;font-size:0.7em;margin-top:0.8em;">
+    🔴 LIVE DEMO
+  </p>
+</section>
+
+<!-- ======================== SLIDE 11 ======================== -->
+<section>
+  <p class="emoji">✅</p>
+  <h2>デモ① <span class="gold">結果</span></h2>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-top:0.8em;">
+    <div class="card fragment">
+      <p style="font-size:2em;">🛠️</p>
+      <p class="big-number blue glow" style="font-size:2em;">3日</p>
+      <p style="font-size:0.55em;" class="gray">で開発完了</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:2em;">💰</p>
+      <p class="big-number gold glow-gold" style="font-size:2em;">数千円</p>
+      <p style="font-size:0.55em;" class="gray">月額コスト</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:2em;">🏭</p>
+      <p class="big-number" style="font-size:1.6em;color:var(--blue);">実稼働中</p>
+      <p style="font-size:0.55em;" class="gray">今も毎日使用</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.6em; margin-top:0.6em; color:var(--gray);">
+    外注なら数百万円 × 数ヶ月かかるレベル
+  </p>
+</section>
+
+<!-- ======================== SLIDE 12 ======================== -->
+<section>
+  <p class="emoji">📞</p>
+  <h2>デモ② <span class="blue">電話対応AI</span></h2>
+  <div class="divider"></div>
+  <div class="card" style="text-align:left; font-size:0.7em;">
+    <p class="fragment">📌 着信 → AIが自動応答・要件ヒアリング</p>
+    <p class="fragment">📌 内容をSlackやメールに自動通知</p>
+    <p class="fragment">📌 <span class="blue">人が出なくていい電話</span>はもう出ない</p>
+  </div>
+  <p class="fragment badge-gold" style="display:inline-block;background:linear-gradient(135deg,var(--gold),#cc9900);color:var(--navy);font-weight:700;padding:0.3em 1em;border-radius:50px;font-size:0.7em;margin-top:0.8em;">
+    🔴 LIVE DEMO
+  </p>
+</section>
+
+<!-- ======================== SLIDE 13 ======================== -->
+<section>
+  <p class="emoji">✅</p>
+  <h2>デモ② <span class="gold">結果</span></h2>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-top:0.8em;">
+    <div class="card fragment">
+      <p style="font-size:2em;">⚡</p>
+      <p class="big-number blue glow" style="font-size:2em;">1時間</p>
+      <p style="font-size:0.55em;" class="gray">で開発完了</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:2em;">🕐</p>
+      <p class="big-number gold glow-gold" style="font-size:1.5em;">24時間</p>
+      <p style="font-size:0.55em;" class="gray">365日対応</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:2em;">🙅</p>
+      <p class="big-number" style="font-size:1.3em;color:var(--blue);">人件費ゼロ</p>
+      <p style="font-size:0.55em;" class="gray">追加スタッフ不要</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 14 ======================== -->
+<section>
+  <p class="emoji">🤖</p>
+  <h2>デモ③ <span class="blue">AI経営アシスタント</span></h2>
+  <div class="divider"></div>
+  <div class="card" style="font-size:0.7em;">
+    <p style="font-size:2em;">🧑‍💼</p>
+    <h3 class="gold" style="margin:0.3em 0;">Kai</h3>
+    <p class="fragment">経営数値の分析 → 打ち手の提案まで自動</p>
+    <p class="fragment">「今月このまま行くとどうなる？」に答える</p>
+    <p class="fragment"><span class="blue">社長専用の右腕</span>としてAIが機能</p>
+  </div>
+  <p class="fragment badge-gold" style="display:inline-block;background:linear-gradient(135deg,var(--gold),#cc9900);color:var(--navy);font-weight:700;padding:0.3em 1em;border-radius:50px;font-size:0.7em;margin-top:0.8em;">
+    🔴 LIVE DEMO
+  </p>
+</section>
+
+<!-- ======================== SLIDE 15 ======================== -->
+<section>
+  <p class="emoji">🔑</p>
+  <h2>3つのデモの<span class="gold">共通点</span></h2>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-top:0.8em;">
+    <div class="card fragment">
+      <p style="font-size:2em;">👥</p>
+      <h3 class="blue" style="font-size:0.9em;">少人数</h3>
+      <p style="font-size:0.55em;" class="gray">1〜2人で構築</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:2em;">⚡</p>
+      <h3 class="blue" style="font-size:0.9em;">短期間</h3>
+      <p style="font-size:0.55em;" class="gray">数時間〜数日</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:2em;">💰</p>
+      <h3 class="blue" style="font-size:0.9em;">低コスト</h3>
+      <p style="font-size:0.55em;" class="gray">月数千円〜</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.8em; margin-top:1em;">
+    <span class="gold glow-gold">「大企業だけのもの」は、もう終わった</span>
+  </p>
+</section>
+
+<!-- ======================== SLIDE 16 ======================== -->
+<section data-background="radial-gradient(ellipse at 50% 50%, #1a1a30 0%, #0a0e27 70%)">
+  <p class="emoji emoji-large">🤔</p>
+  <h2 style="font-size:1.5em;">
+    でも…<br>
+    <span class="fragment"><span class="gold glow-gold">うちではどう使えば？</span></span>
+  </h2>
+  <div class="fragment" style="margin-top:1.5em;">
+    <p style="font-size:1em;">
+      👉 <span class="blue glow">後半でお答えします</span>
+    </p>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 17 ======================== -->
+<section class="section-divider">
+  <p class="emoji">👨‍💻</p>
+  <h2>アズマ</h2>
+  <div class="divider"></div>
+  <p style="font-size:0.7em;">
+    <span class="badge">AI開発者</span>
+    <span class="badge-gold" style="display:inline-block;background:linear-gradient(135deg,var(--gold),#cc9900);color:var(--navy);font-weight:700;padding:0.3em 1em;border-radius:50px;font-size:1em;">VEXUM 副社長</span>
+  </p>
+  <div class="card" style="text-align:left; font-size:0.65em; margin-top:0.8em;">
+    <p class="fragment">⚙️ AIエージェント開発の最前線にいる実務家</p>
+    <p class="fragment">🏢 企業のAI導入を多数サポート</p>
+    <p class="fragment">🎯 「どうやって始めるか」を<span class="blue">具体的に</span>お伝えします</p>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 18 ======================== -->
+<section>
+  <p class="emoji">🔧</p>
+  <h2>さっきのデモの<span class="blue">裏側</span></h2>
+  <div class="divider"></div>
+  <div class="card" style="font-size:0.7em;">
+    <p class="fragment">🤖 複数のAIエージェントが<span class="gold">並列で開発</span></p>
+    <p class="fragment">🔄 人間が指示 → AIが設計・コーディング・テスト</p>
+    <p class="fragment">📦 <span class="blue">完成品が数時間で納品される</span>世界</p>
+  </div>
+  <p class="fragment gray" style="font-size:0.6em; margin-top:0.8em;">
+    これが「AIエージェント並列開発」の実態
+  </p>
+</section>
+
+<!-- ======================== SLIDE 19 ======================== -->
+<section>
+  <p class="emoji">🍽️</p>
+  <h2><span class="blue">飲食・小売</span>の活用例</h2>
+  <div class="divider"></div>
+  <div class="card" style="text-align:left; font-size:0.65em;">
+    <p class="fragment">📱 LINE予約の自動応答 → 電話対応<span class="gold">80%削減</span></p>
+    <p class="fragment">📊 売上データ分析 → 仕入れ量の自動最適化</p>
+    <p class="fragment">📝 メニュー多言語化 → インバウンド対応が即座に</p>
+    <p class="fragment">⭐ 口コミ返信AI → <span class="blue">全件対応</span>が現実的に</p>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 20 ======================== -->
+<section>
+  <p class="emoji">🏢</p>
+  <h2><span class="blue">不動産・士業</span>の活用例</h2>
+  <div class="divider"></div>
+  <div class="card" style="text-align:left; font-size:0.65em;">
+    <p class="fragment">📄 契約書ドラフト → チェック時間 <span class="gold">1/10</span>に</p>
+    <p class="fragment">🏠 物件情報の自動マッチング・提案</p>
+    <p class="fragment">📞 問い合わせ対応AI → 営業時間外もカバー</p>
+    <p class="fragment">📑 書類作成の<span class="blue">下書き自動生成</span></p>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 21 ======================== -->
+<section>
+  <p class="emoji">🏗️</p>
+  <h2><span class="blue">製造・建設</span>の活用例</h2>
+  <div class="divider"></div>
+  <div class="card" style="text-align:left; font-size:0.65em;">
+    <p class="fragment">📋 日報・報告書の自動生成 → 現場の<span class="gold">書類負担</span>激減</p>
+    <p class="fragment">🔍 図面・仕様書からの情報抽出・要約</p>
+    <p class="fragment">📊 在庫・発注の最適化アシスタント</p>
+    <p class="fragment">🛡️ 安全管理チェックリストの<span class="blue">自動生成</span></p>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 22 ======================== -->
+<section>
+  <p class="emoji">🎯</p>
+  <h2><span class="gold">全業種共通</span>で効く</h2>
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-top:0.8em;">
+    <div class="card fragment pulse">
+      <p style="font-size:2em;">📞</p>
+      <h3 class="blue" style="font-size:0.85em;">電話対応AI</h3>
+      <p style="font-size:0.55em;">着信→要約→通知を全自動</p>
+    </div>
+    <div class="card fragment pulse">
+      <p style="font-size:2em;">📝</p>
+      <h3 class="blue" style="font-size:0.85em;">事務作業AI</h3>
+      <p style="font-size:0.55em;">書類・メール・報告の自動化</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.9em; margin-top:1em;">
+    月 <span class="big-number gold glow-gold" style="font-size:2em;">20〜40</span><span class="gold"> 時間</span> 削減
+  </p>
+</section>
+
+<!-- ======================== SLIDE 23 ======================== -->
+<section>
+  <div class="step-circle">1</div>
+  <h2>ステップ① <span class="blue">書き出す</span></h2>
+  <div class="divider"></div>
+  <div class="card" style="font-size:0.75em;">
+    <p style="font-size:1.5em;">📝</p>
+    <p class="fragment">あなたの会社で</p>
+    <p class="fragment"><span class="gold glow-gold" style="font-size:1.3em;">「面倒だな…」と思う業務を3つ</span></p>
+    <p class="fragment">紙に書き出してみてください</p>
+  </div>
+  <p class="fragment gray" style="font-size:0.6em; margin-top:0.6em;">
+    💡 電話対応・経理処理・日報・在庫管理・メール返信…
+  </p>
+</section>
+
+<!-- ======================== SLIDE 24 ======================== -->
+<section>
+  <div class="step-circle">2</div>
+  <h2>ステップ② <span class="blue">1つだけ</span>置き換え</h2>
+  <div class="divider"></div>
+  <div class="card" style="font-size:0.7em;">
+    <p style="font-size:1.5em;">🔄</p>
+    <p class="fragment">3つの中から<span class="gold">一番シンプルなもの</span>を選ぶ</p>
+    <p class="fragment">↓</p>
+    <p class="fragment"><span class="blue glow" style="font-size:1.2em;">まず1つをAIで置き換えてみる</span></p>
+  </div>
+  <p class="fragment gray" style="font-size:0.6em; margin-top:0.6em;">
+    最初の成功体験が、次のステップへの原動力になる
+  </p>
+</section>
+
+<!-- ======================== SLIDE 25 ======================== -->
+<section>
+  <div class="step-circle step-circle-gold">3</div>
+  <h2>ステップ③ <span class="gold">自社 or プロ</span></h2>
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-top:0.8em;">
+    <div class="card fragment">
+      <p style="font-size:2em;">🏠</p>
+      <h3 class="blue" style="font-size:0.85em;">自社でやる</h3>
+      <p style="font-size:0.55em;">ChatGPT / ノーコードツール<br>学習コスト高・自由度高</p>
+    </div>
+    <div class="card card-gold fragment">
+      <p style="font-size:2em;">🏢</p>
+      <h3 class="gold" style="font-size:0.85em;">プロに頼む</h3>
+      <p style="font-size:0.55em;">AI開発パートナーに依頼<br>即効性高・専門性高</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.65em; margin-top:0.8em;">
+    どちらが正解ではなく、<span class="blue">フェーズに合った選択</span>がカギ
+  </p>
+</section>
+
+<!-- ======================== SLIDE 26 ======================== -->
+<section>
+  <p class="emoji">⚖️</p>
+  <h2>自社 vs プロ <span class="blue">比較</span></h2>
+  <div class="divider"></div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>🏠 自社でやる</th>
+        <th>🏢 プロに依頼</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="fragment">
+        <td class="gold">スピード</td>
+        <td>数週間〜数ヶ月</td>
+        <td><span class="blue">最短3日</span></td>
+      </tr>
+      <tr class="fragment">
+        <td class="gold">コスト</td>
+        <td>人件費 + 学習時間</td>
+        <td>月額制で明確</td>
+      </tr>
+      <tr class="fragment">
+        <td class="gold">品質</td>
+        <td>試行錯誤が必要</td>
+        <td><span class="blue">実績ベース</span></td>
+      </tr>
+      <tr class="fragment">
+        <td class="gold">メンテ</td>
+        <td>自社で対応</td>
+        <td>サポート込み</td>
+      </tr>
+      <tr class="fragment">
+        <td class="gold">おすすめ</td>
+        <td>ITに強い社内人材あり</td>
+        <td><span class="blue">すぐ結果が欲しい</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================== SLIDE 27 ======================== -->
+<section data-background="radial-gradient(ellipse at 30% 50%, #111a40 0%, #0a0e27 70%)">
+  <p class="emoji">🚀</p>
+  <h2><span class="gold glow-gold">VEXUM</span></h2>
+  <p class="blue" style="font-size:0.7em;">AI人材を月額で。即納3日。</p>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-top:0.8em;">
+    <div class="card fragment">
+      <p style="font-size:1.8em;">💼</p>
+      <p style="font-size:0.6em;" class="blue">月額制</p>
+      <p style="font-size:0.5em;" class="gray">使った分だけ</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:1.8em;">⚡</p>
+      <p style="font-size:0.6em;" class="blue">即納3日</p>
+      <p style="font-size:0.5em;" class="gray">スピード納品</p>
+    </div>
+    <div class="card fragment">
+      <p style="font-size:1.8em;">🤝</p>
+      <p style="font-size:0.6em;" class="blue">伴走型</p>
+      <p style="font-size:0.5em;" class="gray">売りっぱなしにしない</p>
+    </div>
+  </div>
+  <p class="fragment gray" style="font-size:0.55em; margin-top:0.8em;">
+    ※ 営業トークではなく、実績で語ります
+  </p>
+</section>
+
+<!-- ======================== SLIDE 28 ======================== -->
+<section>
+  <p class="emoji">✅</p>
+  <h2>こんな会社に<span class="gold">向いてます</span></h2>
+  <div class="divider"></div>
+  <ul class="checklist" style="margin-top:0.8em;">
+    <li class="fragment">社員5〜50名で「もう1人雇いたい」と思っている</li>
+    <li class="fragment">電話・メール対応に毎日追われている</li>
+    <li class="fragment">ITに詳しい社員がいない（けどAIは気になる）</li>
+    <li class="fragment">「まず1つだけ」試してみたい</li>
+    <li class="fragment">数百万の開発費は出せないが月額なら検討できる</li>
+    <li class="fragment">同業他社がAIを導入し始めて焦りがある</li>
+  </ul>
+</section>
+
+<!-- ======================== SLIDE 29 ======================== -->
+<section data-background="radial-gradient(ellipse at 50% 30%, #1a1a40 0%, #0a0e27 70%)">
+  <p class="emoji emoji-large">💬</p>
+  <h2><span class="blue glow">個別相談</span>やってます</h2>
+  <div class="divider"></div>
+  <div class="card" style="font-size:0.7em;">
+    <p class="fragment">🆓 <span class="gold">無料</span> AI活用診断（30分）</p>
+    <p class="fragment">📋 あなたの業務に合ったAI活用プランを提案</p>
+    <p class="fragment">🚫 無理な営業は一切しません</p>
+  </div>
+  <div class="fragment" style="margin-top:1em;">
+    <div class="qr-placeholder">
+      QRコード<br>ここに配置
+    </div>
+    <p class="gray" style="font-size:0.5em;">↑ スマホで読み取ってください</p>
+  </div>
+</section>
+
+<!-- ======================== SLIDE 30 ======================== -->
+<section data-background="radial-gradient(ellipse at 50% 50%, #111a45 0%, #0a0e27 70%)">
+  <p class="emoji emoji-large">🎉</p>
+  <h2 style="font-size:1.6em;">ありがとうございました！</h2>
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-top:1em;">
+    <div class="card fragment">
+      <p style="font-size:2em;">🤝</p>
+      <h3 class="blue" style="font-size:0.8em;">コミュニティ参加</h3>
+      <p style="font-size:0.55em;">一緒にAI活用を学びましょう</p>
+    </div>
+    <div class="card card-gold fragment">
+      <p style="font-size:2em;">📅</p>
+      <h3 class="gold" style="font-size:0.8em;">次回予告</h3>
+      <p style="font-size:0.55em;">第2回 AI勉強会 Coming Soon...</p>
+    </div>
+  </div>
+  <p class="fragment" style="margin-top:1em; font-size:0.8em;">
+    <span class="gold glow-gold">AI × 経営</span> の旅は、今日から始まる 🚀
+  </p>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: 'c/t',
+  width: 1280,
+  height: 720,
+  margin: 0.08,
+  transition: 'slide',
+  transitionSpeed: 'default',
+  backgroundTransition: 'fade',
+  center: true,
+  controls: true,
+  controlsTutorial: false,
+  progress: true,
+  pdfSeparateFragments: false,
+});
+</script>
+</body>
+</html>
